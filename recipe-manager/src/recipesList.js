@@ -1,11 +1,19 @@
 import {useState, useEffect } from 'react';
-import { recipes } from './data';
+import { useNavigate } from 'react-router-dom';
+// import { recipes } from './data';
+import { useContext } from 'react';
+import { RecipeContext } from './ctxt';
 import './App.css'
 
+
+
 export default function Recipes () {
+    const { recipes } = useContext(RecipeContext);
+
+    const navigator = useNavigate();
 
     const [ recipeName, setRecipeName ] = useState('');
-    const [recipeList, setRecipeList ] = useState(recipes);
+    const [recipeList, setRecipeList ] = useState([]);
     const [categories, setCategories ] = useState(['All']);
     const [category, setCategory ] = useState('All');
 
@@ -14,9 +22,12 @@ export default function Recipes () {
             const cats = recipes.map(recipe => recipe.category);
             const uniqueCats = ['All', ...new Set(cats)];
             setCategories(uniqueCats);
-        }  
-    }, []);
+        }
+}, [recipes]);
 
+    useEffect(() => {
+        setRecipeList(recipes);
+    }, [recipes]);
 
     const filterRecipes = (e, cat) => {
         let tempCategory = cat || category;
@@ -71,7 +82,7 @@ export default function Recipes () {
             
             { recipeList?.length > 0 && <div className='grid'>
                 {recipeList?.length && recipeList.map(element => (
-                    (<div className='item'>
+                    (<div className='item' onClick={()=> navigator(`/recipe/${element.id}`)}>
                         <img className= 'recipeImage' src={element.image} alt={element.name}/>
                         <div style={{display: 'flex', justifyContent: 'space-between'}}>
                             <span >{element.name}</span>

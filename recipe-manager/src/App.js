@@ -2,16 +2,14 @@ import logo from './logo.svg';
 import './App.css';
 import Recipes from './recipesList';
 import AddRecipe from './addNewRecipe';
+import RecipeDetails from './recipeDetails';
+import EditRecipe from './editRecipe';
 import { BrowserRouter, Routes, Route, useNavigate } from 'react-router-dom';
 
 
 
 function App() {
   const navigate = useNavigate();
-  const handleClick = () => {
-  console.log('Add New Recipe Clicked');
-  navigate('/add')
-}
   return (
     <div className="App">
       <header className="App-header">
@@ -24,6 +22,8 @@ function App() {
       <Routes>
         <Route path = '/' element = {<Recipes/>}></Route>
         <Route path = '/add' element = {<AddRecipe/>}></Route>
+        <Route path = '/recipe/:id' element = { <RecipeDetails />}> </Route>
+        <Route path = '/edit/:id' element = { <EditRecipe />}> </Route>
       </Routes>
       
     </div>

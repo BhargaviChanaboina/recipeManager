@@ -7,7 +7,7 @@ export const recipes = [
     difficulty: "Easy",
     image: "https://images.unsplash.com/photo-1628328726824-5017500a23ed?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     ingredients: ["Pasta", "Eggs", "Bacon", "Parmesan", "Black Pepper"],
-    instructions: "1. Cook pasta. 2. Fry bacon. 3. Mix eggs and cheese. 4. Combine all."
+    instructions: ['Cook pasta', 'Fry bacon', 'Mix eggs and cheese', 'Combine all']
   },
   {
     id: 2,
@@ -17,7 +17,7 @@ export const recipes = [
     difficulty: "Medium",
     image: "https://plus.unsplash.com/premium_photo-1694141251673-1758913ade48?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8Y2hpY2tlbiUyMGJpcnlhbml8ZW58MHx8MHx8fDA%3D",
     ingredients: ["Rice", "Chicken", "Yogurt", "Spices", "Onions"],
-    instructions: "1. Marinate chicken. 2. Cook rice. 3. Layer and cook."
+    instructions: ['1. Marinate chicken' ,'2. Cook rice', '3. Layer and cook']
   },
   {
     id: 3,
@@ -27,7 +27,7 @@ export const recipes = [
     difficulty: "Easy",
     image: "https://images.unsplash.com/photo-1550304943-4f24f54ddde9?auto=format&fit=crop&w=400&q=80",
     ingredients: ["Lettuce", "Croutons", "Parmesan", "Caesar Dressing"],
-    instructions: "1. Chop lettuce. 2. Add toppings. 3. Toss with dressing."
+    instructions: ['1. Chop lettuce.', '2. Add toppings', '3. Toss with dressing']
   },
   {
     id: 4,

@@ -1,14 +1,19 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useContext } from 'react';
 import CreatableSelect from 'react-select/creatable';
-import { recipes } from './data';
+
+import { RecipeContext } from './ctxt';
+
+import { useNavigate } from 'react-router-dom';
 
 
 
 export default function AddRecipe () {
+    const { recipes, addNewRecipe } = useContext(RecipeContext);
+    const navigator = useNavigate();
     const [name, setName] = useState('');
-    const [category, setCategory] = useState('');
-    const [ingredients, setIngredients] = useState([]);
-    const [instructions, setInstructions] = useState([]);
+    const [category, setCategory] = useState(null);
+    const [ingredients, setIngredients] = useState(['']);
+    const [instructions, setInstructions] = useState(['']);
     const [imageURL, setImageUrl] = useState('');
 
     const [categoryOptions, setCategoryOptions] = useState([]);
@@ -32,12 +37,74 @@ export default function AddRecipe () {
       console.log(categoryOptions, inputValue)
       const existing = categoryOptions.find((op) => op.value.toLocaleLowerCase() === cleaned.toLowerCase())
       if (existing) {
-        setCategory(existing.value);
+        setCategory(existing);
         return;
       }
       setCategoryOptions([...categoryOptions, { value: cleaned, label: cleaned }]);
-      setCategory(cleaned);
+      setCategory({ value: cleaned, label: cleaned });
   }
+
+  const handleCategoryChange = (selectedOption) => {
+        setCategory(selectedOption);
+};
+
+const handleAddIngredient = () => {
+    setIngredients([...ingredients, ''])
+}
+
+const handleAddRecipe = (e) => {
+    e.preventDefault();
+    addNewRecipe({
+        name,
+        category: category.value,
+        ingredients,
+        instructions,
+        id: Number(new Date()),
+        image: imageURL,
+        cookingTime: '20 mins',
+        difficulty: 'Easy'
+    });
+    setName('');
+    setCategory(null);
+    setIngredients(['']);
+    setInstructions(['']);
+    setImageUrl('');
+    navigator('/');
+
+}
+
+const handleDeleteIngredient = (ind) => {
+    const newIngredients = ingredients.filter((item, idx) => idx !== ind);
+    if (!newIngredients.length) {
+        newIngredients.push('');
+    }
+    setIngredients(newIngredients)
+}
+
+const handleUpdateIngredient = (value, ind) => {
+    const updated = [...ingredients];
+    updated[ind] = value;
+    setIngredients(updated);
+}
+
+const handleUpdateInstruction = (value, ind) => {
+    const updated = [...instructions];
+    updated[ind] = value;
+    setInstructions(updated);
+}
+const handleAddInstructions = () => {
+    setInstructions([...instructions, ''])
+}
+
+const handleDeleteInstruction = (ind) => {
+    const newInstruction = instructions.filter((item, idx) => idx !== ind);
+    if (!newInstruction.length) {
+        newInstruction.push('')
+    }
+    setInstructions(newInstruction)
+}
+
+
 
     return ( <div>
         <form>
@@ -48,7 +115,7 @@ export default function AddRecipe () {
             <div style={{width: '320px', marginTop: '10px'}}>
                   <CreatableSelect
                   isClearable
-                  onChange={() => {setCategory(category)}}
+                  onChange={handleCategoryChange} 
                   onCreateOption={handleCreate}
                   options={categoryOptions}
                   value={category}
@@ -57,16 +124,36 @@ export default function AddRecipe () {
                   />
                 </div>
             <br/>
-            <label>Ingredients (comma separated)</label>
-            <input type='text' value={ingredients} onChange={(e) => setIngredients(e.target.value.split(','))}></input>
+            <label>Ingredients</label>
+            <div>
+                {ingredients.map((ingredient, ind) => (
+                    (
+                        <div>
+                         <input type='text' value={ingredient} onChange={(e) => handleUpdateIngredient(e.target.value, ind)}></input>&nbsp;
+                         <button type="button" onClick={handleAddIngredient}> + </button>&nbsp;
+                         <button type="button" onClick={() => handleDeleteIngredient(ind)}> - </button>
+                         </div>
+                    )
+                ))}
+            </div>
             <br/>
             <label>Instructions (comma separated)</label>
-            <input type='text' value={instructions} onChange={(e) => setInstructions(e.target.value.split(','))}></input>
+             <div>
+                {instructions.map((instruction, ind) => (
+                    (
+                        <div>
+                         <input type='text' value={instruction} onChange={(e) => handleUpdateInstruction(e.target.value, ind)}></input>&nbsp;
+                         <button type="button" onClick={handleAddInstructions}> + </button>&nbsp;
+                         <button type="button" onClick={() => handleDeleteInstruction(ind)}> - </button>
+                         </div>
+                    )
+                ))}
+            </div>
             <br/>
             <label>Image URL</label>
             <input type='text' value={imageURL} onChange={(e) => setImageUrl(e.target.value)}></input>
             <br/>
-            <button type='submit'>Add Recipe</button>
+            <button type='submit' onClick={handleAddRecipe}>Add Recipe</button>
         </form>
     </div> )
 }
